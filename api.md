@@ -67,7 +67,6 @@ Types:
 ```python
 from businessradar.types import (
     BlankEnum,
-    CountryEnum,
     IndustryCode,
     PortfolioCompanyDetail,
     Registration,
