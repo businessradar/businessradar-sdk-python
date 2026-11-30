@@ -9,7 +9,6 @@ from .shared import PortfolioCompanyDetailRequest as PortfolioCompanyDetailReque
 from .webhook import Webhook as Webhook
 from .portfolio import Portfolio as Portfolio
 from .blank_enum import BlankEnum as BlankEnum
-from .country_enum import CountryEnum as CountryEnum
 from .registration import Registration as Registration
 from .industry_code import IndustryCode as IndustryCode
 from .permission_enum import PermissionEnum as PermissionEnum
