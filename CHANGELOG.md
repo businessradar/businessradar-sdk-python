@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.35.0](https://github.com/businessradar/businessradar-sdk-python/compare/v1.34.0...v1.35.0) (2026-12-04)
+
+
+### Features
+
+* sync API from production ([#87](https://github.com/businessradar/businessradar-sdk-python/issues/87)) ([1066484](https://github.com/businessradar/businessradar-sdk-python/commit/10664842decd83f730d91ebdba975503e911b0ea))
+* sync API from production ([#89](https://github.com/businessradar/businessradar-sdk-python/issues/89)) ([2691c0e](https://github.com/businessradar/businessradar-sdk-python/commit/2691c0e755e7e4ce97ec58904f93af6c27040005))
+
 ## [1.34.0](https://github.com/businessradar/businessradar-sdk-python/compare/v1.33.0...v1.34.0) (2026-12-04)
 
 
