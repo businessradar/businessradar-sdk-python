@@ -8,7 +8,6 @@ from .language_enum import LanguageEnum as LanguageEnum
 from .article_list_params import ArticleListParams as ArticleListParams
 from .article_create_feedback_params import ArticleCreateFeedbackParams as ArticleCreateFeedbackParams
 from .article_create_feedback_response import ArticleCreateFeedbackResponse as ArticleCreateFeedbackResponse
-from .article_retrieve_related_response import ArticleRetrieveRelatedResponse as ArticleRetrieveRelatedResponse
 from .article_list_saved_article_filters_params import (
     ArticleListSavedArticleFiltersParams as ArticleListSavedArticleFiltersParams,
 )
