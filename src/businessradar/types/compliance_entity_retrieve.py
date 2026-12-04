@@ -110,6 +110,10 @@ class ComplianceEntityRetrieve(BaseModel):
 
     ubo: Optional[Ubo] = None
 
+    address_locality: Optional[str] = None
+
+    address_region: Optional[str] = None
+
     country: Optional[str] = None
 
     date_of_birth: Optional[str] = None
@@ -124,6 +128,8 @@ class ComplianceEntityRetrieve(BaseModel):
 
     place_of_birth: Optional[str] = None
 
+    postal_code: Optional[str] = None
+
     status: Optional[Literal["on_hold", "queued", "in_progress", "completed", "skipped", "failed"]] = None
     """
     - `on_hold` - On Hold
@@ -133,3 +139,5 @@ class ComplianceEntityRetrieve(BaseModel):
     - `skipped` - Skipped
     - `failed` - Failed
     """
+
+    street_address: Optional[str] = None

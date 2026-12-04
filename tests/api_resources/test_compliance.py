@@ -41,6 +41,8 @@ class TestCompliance:
             entities=[
                 {
                     "name": "x",
+                    "address_locality": "address_locality",
+                    "address_region": "address_region",
                     "aliases": ["x"],
                     "country": "AF",
                     "date_of_birth": "date_of_birth",
@@ -54,6 +56,8 @@ class TestCompliance:
                     ],
                     "last_name": "last_name",
                     "middle_name": "middle_name",
+                    "postal_code": "postal_code",
+                    "street_address": "street_address",
                 }
             ],
             name="name",
@@ -257,6 +261,8 @@ class TestAsyncCompliance:
             entities=[
                 {
                     "name": "x",
+                    "address_locality": "address_locality",
+                    "address_region": "address_region",
                     "aliases": ["x"],
                     "country": "AF",
                     "date_of_birth": "date_of_birth",
@@ -270,6 +276,8 @@ class TestAsyncCompliance:
                     ],
                     "last_name": "last_name",
                     "middle_name": "middle_name",
+                    "postal_code": "postal_code",
+                    "street_address": "street_address",
                 }
             ],
             name="name",
