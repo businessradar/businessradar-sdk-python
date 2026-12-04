@@ -7,7 +7,7 @@ from typing_extensions import Literal, Required, TypedDict
 
 from .._types import SequenceNotStr
 
-__all__ = ["ComplianceCreateParams", "Entity"]
+__all__ = ["ComplianceCreateParams", "Entity", "EntityIdentifier"]
 
 
 class ComplianceCreateParams(TypedDict, total=False):
@@ -47,6 +47,20 @@ class ComplianceCreateParams(TypedDict, total=False):
 
     ubo_screening_enabled: bool
     """If enabled, UBOs discovered for the company will be screened."""
+
+
+class EntityIdentifier(TypedDict, total=False):
+    """Compliance entity identifier serializer."""
+
+    scheme: Required[Literal["IMO", "MMSI", "COMPANY_NUMBER", "TAX_ID"]]
+    """
+    - `IMO` - Imo
+    - `MMSI` - Mmsi
+    - `COMPANY_NUMBER` - Company Number
+    - `TAX_ID` - Tax Id
+    """
+
+    value: Required[str]
 
 
 class Entity(TypedDict, total=False):
@@ -585,6 +599,9 @@ class Entity(TypedDict, total=False):
     """
 
     first_name: Optional[str]
+
+    identifiers: Iterable[EntityIdentifier]
+    """Identifiers (e.g. IMO, MMSI) for the compliance entity."""
 
     last_name: Optional[str]
 
