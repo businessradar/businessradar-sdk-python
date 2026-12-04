@@ -72,6 +72,10 @@ class Entity(TypedDict, total=False):
 
     name: Required[str]
 
+    address_locality: Optional[str]
+
+    address_region: Optional[str]
+
     aliases: SequenceNotStr[str]
     """Alternative names or aliases for the compliance entity."""
 
@@ -606,3 +610,7 @@ class Entity(TypedDict, total=False):
     last_name: Optional[str]
 
     middle_name: Optional[str]
+
+    postal_code: Optional[str]
+
+    street_address: Optional[str]
