@@ -14,7 +14,6 @@ from businessradar.pagination import SyncNextKey, AsyncNextKey
 from businessradar.types.news import (
     Article,
     ArticleCreateFeedbackResponse,
-    ArticleRetrieveRelatedResponse,
     ArticleListSavedArticleFiltersResponse,
     ArticleRetrieveSavedArticleFilterResponse,
 )
@@ -166,43 +165,43 @@ class TestArticles:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_method_retrieve_related(self, client: BusinessRadar) -> None:
-        article = client.news.articles.retrieve_related(
+    def test_method_retrieve_saved_article_filter(self, client: BusinessRadar) -> None:
+        article = client.news.articles.retrieve_saved_article_filter(
             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(ArticleRetrieveRelatedResponse, article, path=["response"])
+        assert_matches_type(ArticleRetrieveSavedArticleFilterResponse, article, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_raw_response_retrieve_related(self, client: BusinessRadar) -> None:
-        response = client.news.articles.with_raw_response.retrieve_related(
+    def test_raw_response_retrieve_saved_article_filter(self, client: BusinessRadar) -> None:
+        response = client.news.articles.with_raw_response.retrieve_saved_article_filter(
             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         article = response.parse()
-        assert_matches_type(ArticleRetrieveRelatedResponse, article, path=["response"])
+        assert_matches_type(ArticleRetrieveSavedArticleFilterResponse, article, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_streaming_response_retrieve_related(self, client: BusinessRadar) -> None:
-        with client.news.articles.with_streaming_response.retrieve_related(
+    def test_streaming_response_retrieve_saved_article_filter(self, client: BusinessRadar) -> None:
+        with client.news.articles.with_streaming_response.retrieve_saved_article_filter(
             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             article = response.parse()
-            assert_matches_type(ArticleRetrieveRelatedResponse, article, path=["response"])
+            assert_matches_type(ArticleRetrieveSavedArticleFilterResponse, article, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_path_params_retrieve_related(self, client: BusinessRadar) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `article_id` but received ''"):
-            client.news.articles.with_raw_response.retrieve_related(
+    def test_path_params_retrieve_saved_article_filter(self, client: BusinessRadar) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_id` but received ''"):
+            client.news.articles.with_raw_response.retrieve_saved_article_filter(
                 "",
             )
 
@@ -395,43 +394,43 @@ class TestAsyncArticles:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_method_retrieve_related(self, async_client: AsyncBusinessRadar) -> None:
-        article = await async_client.news.articles.retrieve_related(
+    async def test_method_retrieve_saved_article_filter(self, async_client: AsyncBusinessRadar) -> None:
+        article = await async_client.news.articles.retrieve_saved_article_filter(
             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(ArticleRetrieveRelatedResponse, article, path=["response"])
+        assert_matches_type(ArticleRetrieveSavedArticleFilterResponse, article, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_raw_response_retrieve_related(self, async_client: AsyncBusinessRadar) -> None:
-        response = await async_client.news.articles.with_raw_response.retrieve_related(
+    async def test_raw_response_retrieve_saved_article_filter(self, async_client: AsyncBusinessRadar) -> None:
+        response = await async_client.news.articles.with_raw_response.retrieve_saved_article_filter(
             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         article = await response.parse()
-        assert_matches_type(ArticleRetrieveRelatedResponse, article, path=["response"])
+        assert_matches_type(ArticleRetrieveSavedArticleFilterResponse, article, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_streaming_response_retrieve_related(self, async_client: AsyncBusinessRadar) -> None:
-        async with async_client.news.articles.with_streaming_response.retrieve_related(
+    async def test_streaming_response_retrieve_saved_article_filter(self, async_client: AsyncBusinessRadar) -> None:
+        async with async_client.news.articles.with_streaming_response.retrieve_saved_article_filter(
             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             article = await response.parse()
-            assert_matches_type(ArticleRetrieveRelatedResponse, article, path=["response"])
+            assert_matches_type(ArticleRetrieveSavedArticleFilterResponse, article, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_path_params_retrieve_related(self, async_client: AsyncBusinessRadar) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `article_id` but received ''"):
-            await async_client.news.articles.with_raw_response.retrieve_related(
+    async def test_path_params_retrieve_saved_article_filter(self, async_client: AsyncBusinessRadar) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_id` but received ''"):
+            await async_client.news.articles.with_raw_response.retrieve_saved_article_filter(
                 "",
             )
 

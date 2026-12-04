@@ -43,7 +43,6 @@ from ....types.news import (
 from ...._base_client import AsyncPaginator, make_request_options
 from ....types.news.article import Article
 from ....types.news.article_create_feedback_response import ArticleCreateFeedbackResponse
-from ....types.news.article_retrieve_related_response import ArticleRetrieveRelatedResponse
 from ....types.news.article_list_saved_article_filters_response import ArticleListSavedArticleFiltersResponse
 from ....types.news.article_retrieve_saved_article_filter_response import ArticleRetrieveSavedArticleFilterResponse
 
@@ -335,9 +334,9 @@ class ArticlesResource(SyncAPIResource):
             model=ArticleListSavedArticleFiltersResponse,
         )
 
-    def retrieve_related(
+    def retrieve_saved_article_filter(
         self,
-        article_id: str,
+        external_id: str,
         *,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -345,12 +344,12 @@ class ArticlesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ArticleRetrieveRelatedResponse:
+    ) -> ArticleRetrieveSavedArticleFilterResponse:
         """
-        ### Find Related Articles
+        ### Saved Article Filter
 
-        Retrieve a list of articles that are semantically similar to the specified
-        article, ranked by similarity distance.
+        Retrieve a saved article filter of the current profile, including the filters
+        applied by `saved_article_filter_id` on article search requests.
 
         Args:
           extra_headers: Send extra headers
@@ -361,14 +360,14 @@ class ArticlesResource(SyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
-        if not article_id:
-            raise ValueError(f"Expected a non-empty value for `article_id` but received {article_id!r}")
+        if not external_id:
+            raise ValueError(f"Expected a non-empty value for `external_id` but received {external_id!r}")
         return self._get(
-            path_template("/ext/v3/articles/{article_id}/related/", article_id=article_id),
+            path_template("/ext/v3/saved_article_filters/{external_id}", external_id=external_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=ArticleRetrieveRelatedResponse,
+            cast_to=ArticleRetrieveSavedArticleFilterResponse,
         )
 
     def retrieve_saved_article_filter(
@@ -693,9 +692,9 @@ class AsyncArticlesResource(AsyncAPIResource):
             model=ArticleListSavedArticleFiltersResponse,
         )
 
-    async def retrieve_related(
+    async def retrieve_saved_article_filter(
         self,
-        article_id: str,
+        external_id: str,
         *,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -703,12 +702,12 @@ class AsyncArticlesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ArticleRetrieveRelatedResponse:
+    ) -> ArticleRetrieveSavedArticleFilterResponse:
         """
-        ### Find Related Articles
+        ### Saved Article Filter
 
-        Retrieve a list of articles that are semantically similar to the specified
-        article, ranked by similarity distance.
+        Retrieve a saved article filter of the current profile, including the filters
+        applied by `saved_article_filter_id` on article search requests.
 
         Args:
           extra_headers: Send extra headers
@@ -719,14 +718,14 @@ class AsyncArticlesResource(AsyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
-        if not article_id:
-            raise ValueError(f"Expected a non-empty value for `article_id` but received {article_id!r}")
+        if not external_id:
+            raise ValueError(f"Expected a non-empty value for `external_id` but received {external_id!r}")
         return await self._get(
-            path_template("/ext/v3/articles/{article_id}/related/", article_id=article_id),
+            path_template("/ext/v3/saved_article_filters/{external_id}", external_id=external_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=ArticleRetrieveRelatedResponse,
+            cast_to=ArticleRetrieveSavedArticleFilterResponse,
         )
 
     async def retrieve_saved_article_filter(
@@ -779,8 +778,8 @@ class ArticlesResourceWithRawResponse:
         self.list_saved_article_filters = to_raw_response_wrapper(
             articles.list_saved_article_filters,
         )
-        self.retrieve_related = to_raw_response_wrapper(
-            articles.retrieve_related,
+        self.retrieve_saved_article_filter = to_raw_response_wrapper(
+            articles.retrieve_saved_article_filter,
         )
         self.retrieve_saved_article_filter = to_raw_response_wrapper(
             articles.retrieve_saved_article_filter,
@@ -808,8 +807,8 @@ class AsyncArticlesResourceWithRawResponse:
         self.list_saved_article_filters = async_to_raw_response_wrapper(
             articles.list_saved_article_filters,
         )
-        self.retrieve_related = async_to_raw_response_wrapper(
-            articles.retrieve_related,
+        self.retrieve_saved_article_filter = async_to_raw_response_wrapper(
+            articles.retrieve_saved_article_filter,
         )
         self.retrieve_saved_article_filter = async_to_raw_response_wrapper(
             articles.retrieve_saved_article_filter,
@@ -837,8 +836,8 @@ class ArticlesResourceWithStreamingResponse:
         self.list_saved_article_filters = to_streamed_response_wrapper(
             articles.list_saved_article_filters,
         )
-        self.retrieve_related = to_streamed_response_wrapper(
-            articles.retrieve_related,
+        self.retrieve_saved_article_filter = to_streamed_response_wrapper(
+            articles.retrieve_saved_article_filter,
         )
         self.retrieve_saved_article_filter = to_streamed_response_wrapper(
             articles.retrieve_saved_article_filter,
@@ -866,8 +865,8 @@ class AsyncArticlesResourceWithStreamingResponse:
         self.list_saved_article_filters = async_to_streamed_response_wrapper(
             articles.list_saved_article_filters,
         )
-        self.retrieve_related = async_to_streamed_response_wrapper(
-            articles.retrieve_related,
+        self.retrieve_saved_article_filter = async_to_streamed_response_wrapper(
+            articles.retrieve_saved_article_filter,
         )
         self.retrieve_saved_article_filter = async_to_streamed_response_wrapper(
             articles.retrieve_saved_article_filter,
