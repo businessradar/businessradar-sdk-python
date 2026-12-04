@@ -9,7 +9,7 @@ from pydantic import Field as FieldInfo
 from .ubo import Ubo
 from .._models import BaseModel
 
-__all__ = ["ComplianceEntityRetrieve", "Director", "DirectorManagementResponsibility"]
+__all__ = ["ComplianceEntityRetrieve", "Director", "DirectorManagementResponsibility", "Identifier"]
 
 
 class DirectorManagementResponsibility(BaseModel):
@@ -61,6 +61,28 @@ class Director(BaseModel):
     url: Optional[str] = None
 
 
+class Identifier(BaseModel):
+    """Compliance entity identifier serializer."""
+
+    created_at: datetime
+
+    entity: str
+
+    external_id: str
+
+    scheme: Literal["IMO", "MMSI", "COMPANY_NUMBER", "TAX_ID"]
+    """
+    - `IMO` - Imo
+    - `MMSI` - Mmsi
+    - `COMPANY_NUMBER` - Company Number
+    - `TAX_ID` - Tax Id
+    """
+
+    updated_at: datetime
+
+    value: str
+
+
 class ComplianceEntityRetrieve(BaseModel):
     adverse_media_monitoring_enabled: bool
 
@@ -80,6 +102,8 @@ class ComplianceEntityRetrieve(BaseModel):
 
     external_id: str
 
+    identifiers: List[Identifier]
+
     name: str
 
     sanction_monitoring_enabled: bool
@@ -90,7 +114,15 @@ class ComplianceEntityRetrieve(BaseModel):
 
     date_of_birth: Optional[str] = None
 
+    first_name: Optional[str] = None
+
     gender: Optional[Literal["male", "female", ""]] = None
+
+    last_name: Optional[str] = None
+
+    middle_name: Optional[str] = None
+
+    place_of_birth: Optional[str] = None
 
     status: Optional[Literal["on_hold", "queued", "in_progress", "completed", "skipped", "failed"]] = None
     """

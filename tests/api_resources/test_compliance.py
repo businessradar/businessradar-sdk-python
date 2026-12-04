@@ -46,6 +46,12 @@ class TestCompliance:
                     "date_of_birth": "date_of_birth",
                     "entity_type": "individual",
                     "first_name": "first_name",
+                    "identifiers": [
+                        {
+                            "scheme": "IMO",
+                            "value": "x",
+                        }
+                    ],
                     "last_name": "last_name",
                     "middle_name": "middle_name",
                 }
@@ -256,6 +262,12 @@ class TestAsyncCompliance:
                     "date_of_birth": "date_of_birth",
                     "entity_type": "individual",
                     "first_name": "first_name",
+                    "identifiers": [
+                        {
+                            "scheme": "IMO",
+                            "value": "x",
+                        }
+                    ],
                     "last_name": "last_name",
                     "middle_name": "middle_name",
                 }
