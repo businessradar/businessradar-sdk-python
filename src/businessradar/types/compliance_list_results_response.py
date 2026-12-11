@@ -620,6 +620,14 @@ class ComplianceListResultsResponse(BaseModel):
     screening set — use the unfiltered list for screening.
     """
 
+    matched_keyword: Optional[str] = None
+    """
+    Adverse media keyword this hit was found on (lowercase): the first keyword the
+    compliance API highlighted in the title, else the snippet. Null for
+    non-adverse-media results and for hits without a highlighted keyword (e.g.
+    enforcement and ICIJ sources).
+    """
+
     name: str
 
     pep_roles: Optional[List[str]] = None
