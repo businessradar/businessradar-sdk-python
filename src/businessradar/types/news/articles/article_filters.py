@@ -20,13 +20,13 @@ class ArticleFilters(BaseModel):
 
     companies: Optional[List[str]] = None
 
+    company_ids: Optional[List[str]] = None
+
     countries: Optional[List[str]] = None
 
     disable_company_article_deduplication: Optional[bool] = None
 
-    duns_numbers: Optional[List[str]] = None
-
-    global_ultimates: Optional[List[str]] = None
+    global_ultimate_ids: Optional[List[str]] = None
 
     include_clustered_articles: Optional[bool] = None
 

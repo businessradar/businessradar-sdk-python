@@ -40,13 +40,13 @@ class Filters(TypedDict, total=False):
 
     companies: Optional[SequenceNotStr[str]]
 
+    company_ids: Optional[SequenceNotStr[str]]
+
     countries: Optional[SequenceNotStr[str]]
 
     disable_company_article_deduplication: bool
 
-    duns_numbers: Optional[SequenceNotStr[str]]
-
-    global_ultimates: Optional[SequenceNotStr[str]]
+    global_ultimate_ids: Optional[SequenceNotStr[str]]
 
     include_clustered_articles: bool
 
