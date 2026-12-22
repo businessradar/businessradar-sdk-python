@@ -87,6 +87,7 @@ class ArticlesResource(SyncAPIResource):
         duns_number: SequenceNotStr[str] | Omit = omit,
         global_ultimate: SequenceNotStr[str] | Omit = omit,
         include_clustered_articles: bool | Omit = omit,
+        include_clustered_companies: bool | Omit = omit,
         is_material: bool | Omit = omit,
         language: SequenceNotStr[str] | Omit = omit,
         max_creation_date: Union[str, datetime] | Omit = omit,
@@ -148,6 +149,10 @@ class ArticlesResource(SyncAPIResource):
 
           include_clustered_articles: Include articles that are part of a cluster (reprints or similar articles).
 
+          include_clustered_companies: Beta, may change or be removed. Also return companies that are only linked to a
+              duplicate (clustered) article, once per company. Their `company_articles` entry
+              carries `via_sub_article` with that duplicate's external_id.
+
           is_material: Filter by materiality flag (relevance to business risk).
 
           language: Filter by ISO 2-letter Language Codes (e.g., 'en', 'nl').
@@ -208,6 +213,7 @@ class ArticlesResource(SyncAPIResource):
                         "duns_number": duns_number,
                         "global_ultimate": global_ultimate,
                         "include_clustered_articles": include_clustered_articles,
+                        "include_clustered_companies": include_clustered_companies,
                         "is_material": is_material,
                         "language": language,
                         "max_creation_date": max_creation_date,
@@ -409,6 +415,7 @@ class AsyncArticlesResource(AsyncAPIResource):
         duns_number: SequenceNotStr[str] | Omit = omit,
         global_ultimate: SequenceNotStr[str] | Omit = omit,
         include_clustered_articles: bool | Omit = omit,
+        include_clustered_companies: bool | Omit = omit,
         is_material: bool | Omit = omit,
         language: SequenceNotStr[str] | Omit = omit,
         max_creation_date: Union[str, datetime] | Omit = omit,
@@ -470,6 +477,10 @@ class AsyncArticlesResource(AsyncAPIResource):
 
           include_clustered_articles: Include articles that are part of a cluster (reprints or similar articles).
 
+          include_clustered_companies: Beta, may change or be removed. Also return companies that are only linked to a
+              duplicate (clustered) article, once per company. Their `company_articles` entry
+              carries `via_sub_article` with that duplicate's external_id.
+
           is_material: Filter by materiality flag (relevance to business risk).
 
           language: Filter by ISO 2-letter Language Codes (e.g., 'en', 'nl').
@@ -530,6 +541,7 @@ class AsyncArticlesResource(AsyncAPIResource):
                         "duns_number": duns_number,
                         "global_ultimate": global_ultimate,
                         "include_clustered_articles": include_clustered_articles,
+                        "include_clustered_companies": include_clustered_companies,
                         "is_material": is_material,
                         "language": language,
                         "max_creation_date": max_creation_date,
