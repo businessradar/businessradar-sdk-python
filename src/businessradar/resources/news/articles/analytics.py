@@ -55,6 +55,7 @@ class AnalyticsResource(SyncAPIResource):
         duns_number: SequenceNotStr[str] | Omit = omit,
         global_ultimate: SequenceNotStr[str] | Omit = omit,
         include_clustered_articles: bool | Omit = omit,
+        include_clustered_companies: bool | Omit = omit,
         interval: Literal["day", "month", "week", "year"] | Omit = omit,
         is_material: bool | Omit = omit,
         language: SequenceNotStr[str] | Omit = omit,
@@ -95,6 +96,10 @@ class AnalyticsResource(SyncAPIResource):
           global_ultimate: Filter by Global Ultimate DUNS Numbers.
 
           include_clustered_articles: Include articles that are part of a cluster (reprints or similar articles).
+
+          include_clustered_companies: Beta, may change or be removed. Also return companies that are only linked to a
+              duplicate (clustered) article, once per company. Their `company_articles` entry
+              carries `via_sub_article` with that duplicate's external_id.
 
           interval: The time interval for aggregation.
 
@@ -146,6 +151,7 @@ class AnalyticsResource(SyncAPIResource):
                         "duns_number": duns_number,
                         "global_ultimate": global_ultimate,
                         "include_clustered_articles": include_clustered_articles,
+                        "include_clustered_companies": include_clustered_companies,
                         "interval": interval,
                         "is_material": is_material,
                         "language": language,
@@ -197,6 +203,7 @@ class AsyncAnalyticsResource(AsyncAPIResource):
         duns_number: SequenceNotStr[str] | Omit = omit,
         global_ultimate: SequenceNotStr[str] | Omit = omit,
         include_clustered_articles: bool | Omit = omit,
+        include_clustered_companies: bool | Omit = omit,
         interval: Literal["day", "month", "week", "year"] | Omit = omit,
         is_material: bool | Omit = omit,
         language: SequenceNotStr[str] | Omit = omit,
@@ -237,6 +244,10 @@ class AsyncAnalyticsResource(AsyncAPIResource):
           global_ultimate: Filter by Global Ultimate DUNS Numbers.
 
           include_clustered_articles: Include articles that are part of a cluster (reprints or similar articles).
+
+          include_clustered_companies: Beta, may change or be removed. Also return companies that are only linked to a
+              duplicate (clustered) article, once per company. Their `company_articles` entry
+              carries `via_sub_article` with that duplicate's external_id.
 
           interval: The time interval for aggregation.
 
@@ -288,6 +299,7 @@ class AsyncAnalyticsResource(AsyncAPIResource):
                         "duns_number": duns_number,
                         "global_ultimate": global_ultimate,
                         "include_clustered_articles": include_clustered_articles,
+                        "include_clustered_companies": include_clustered_companies,
                         "interval": interval,
                         "is_material": is_material,
                         "language": language,

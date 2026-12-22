@@ -37,6 +37,14 @@ class ArticleListParams(TypedDict, total=False):
     include_clustered_articles: bool
     """Include articles that are part of a cluster (reprints or similar articles)."""
 
+    include_clustered_companies: bool
+    """Beta, may change or be removed.
+
+    Also return companies that are only linked to a duplicate (clustered) article,
+    once per company. Their `company_articles` entry carries `via_sub_article` with
+    that duplicate's external_id.
+    """
+
     is_material: bool
     """Filter by materiality flag (relevance to business risk)."""
 

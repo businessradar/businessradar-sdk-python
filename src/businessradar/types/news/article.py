@@ -554,6 +554,8 @@ class CompanyArticle(BaseModel):
     and an optional customer reference.
     """
 
+    via_sub_article: Optional[str] = None
+
     sentiment: Optional[float] = None
 
     snippet: Optional[str] = None
