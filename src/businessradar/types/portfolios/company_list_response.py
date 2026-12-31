@@ -13,7 +13,7 @@ class Company(BaseModel):
     """### Company List
 
     Provides a detailed overview of a company, including identification, contact info,
-    and aggregated news/review metrics.
+    and aggregated news metrics.
     """
 
     country: Literal[
@@ -559,16 +559,16 @@ class Company(BaseModel):
     linkedin_url: Optional[str] = None
 
     publication_count: Optional[int] = None
-    """Amount of publications available"""
+    """Deprecated, always 0."""
 
     report_count: Optional[int] = None
-    """Amount of reports available"""
+    """Deprecated, always 0."""
 
     review_average_score: Optional[float] = None
-    """Average review score"""
+    """Deprecated, always null."""
 
     review_count: Optional[int] = None
-    """Amount of reviews available"""
+    """Deprecated, always 0."""
 
     ticker_symbol: Optional[str] = None
 
@@ -591,7 +591,7 @@ class CompanyListResponse(BaseModel):
     """### Company List
 
     Provides a detailed overview of a company, including identification, contact
-    info, and aggregated news/review metrics.
+    info, and aggregated news metrics.
     """
 
     created_at: datetime
