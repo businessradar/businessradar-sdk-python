@@ -32,7 +32,7 @@ class CompanyRetrieveResponse(BaseModel):
     This data includes: - Basic info (name, country, website) - Identification (DUNS,
     external ID, registration numbers) - Industry classifications - Geographical data
     (address, coordinates) - Social and online presence - Summary metrics (article
-    count, review scores, etc.) - Corporate linkage (global and domestic ultimate)
+    count, etc.) - Corporate linkage (global and domestic ultimate)
     """
 
     country: Literal[
@@ -853,16 +853,16 @@ class CompanyRetrieveResponse(BaseModel):
     linkedin_url: Optional[str] = None
 
     publication_count: Optional[int] = None
-    """Amount of publications available"""
+    """Deprecated, always 0."""
 
     report_count: Optional[int] = None
-    """Amount of reports available"""
+    """Deprecated, always 0."""
 
     review_average_score: Optional[float] = None
-    """Average review score"""
+    """Deprecated, always null."""
 
     review_count: Optional[int] = None
-    """Amount of reviews available"""
+    """Deprecated, always 0."""
 
     ticker_symbol: Optional[str] = None
 
